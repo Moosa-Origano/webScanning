@@ -16,14 +16,16 @@ function ScannerForm() {
     setError(null);
     try {
         // will call backend API
-        const res = await axios.post('/scan', { url });
-        setResults(res.data);
+        const res = await axios.post('/scan', { url }); // sending post request to the backend, storing the value in res
+        setResults(res.data); 
 
     } catch (err) {
       setError('Scan failed. Please try again.');
       console.error(err);
     }
     setLoading(false);
+
+    console.log(results)
   };
 
   return (
@@ -41,11 +43,17 @@ function ScannerForm() {
             Scan
       </button>
 
-    <div>
-    {(error === null) ? "Successfully requested!" : error}
-    </div>
+      <div>
+      {(error === null) ? "Successfully requested!" : error}
+      </div>
+
+      <div>
+      
+      </div>
 
     </div>
+
+    
 
   );
 }
